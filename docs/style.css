@@ -940,10 +940,10 @@ body:not(.ready) .hero::after {
 }
 .emilia-egg {
   position: absolute;
-  top: -72px;
-  right: 26px;
-  width: 96px;
-  height: 85px;
+  top: -158px;
+  right: 20px;
+  width: 190px;
+  height: 169px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -952,17 +952,17 @@ body:not(.ready) .hero::after {
   pointer-events: auto;
   overflow: visible;
   transition: transform 0.25s cubic-bezier(.22, 1.4, .36, 1);
-  transform: translateY(10px);
+  transform: translateY(6px);
 }
 .emilia-egg.left-side {
   right: auto;
-  left: 26px;
+  left: 20px;
 }
 .emilia-egg:hover {
-  transform: translateY(2px);
+  transform: translateY(-2px);
 }
 .emilia-egg.playing {
-  transform: translateY(-6px) scale(1.08);
+  transform: translateY(-10px) scale(1.06);
 }
 .emilia-egg img {
   width: 100%;
