@@ -1,0 +1,116 @@
+[
+ {
+  "name": "largebox_carry_0",
+  "task": "largebox_carry",
+  "object": "largebox_100_100_100",
+  "seconds": 8.0
+ },
+ {
+  "name": "largebox_carry_1",
+  "task": "largebox_carry",
+  "object": "largebox_100_100_100",
+  "seconds": 9.2
+ },
+ {
+  "name": "smallbox_carry_0",
+  "task": "smallbox_carry",
+  "object": "smallbox_100_100_100",
+  "seconds": 8.3
+ },
+ {
+  "name": "smallbox_carry_1",
+  "task": "smallbox_carry",
+  "object": "smallbox_100_100_100",
+  "seconds": 10.0
+ },
+ {
+  "name": "plasticbox_push_0",
+  "task": "plasticbox_push",
+  "object": "plasticbox_100_100_100",
+  "seconds": 7.0
+ },
+ {
+  "name": "plasticbox_push_1",
+  "task": "plasticbox_push",
+  "object": "plasticbox_100_100_100",
+  "seconds": 7.9
+ },
+ {
+  "name": "largebox_push_0",
+  "task": "largebox_push",
+  "object": "largebox_100_100_100",
+  "seconds": 6.4
+ },
+ {
+  "name": "largebox_push_1",
+  "task": "largebox_push",
+  "object": "largebox_100_100_100",
+  "seconds": 6.8
+ },
+ {
+  "name": "plasticbox_carry_0",
+  "task": "plasticbox_carry",
+  "object": "plasticbox_100_100_100",
+  "seconds": 9.8
+ },
+ {
+  "name": "plasticbox_carry_1",
+  "task": "plasticbox_carry",
+  "object": "plasticbox_100_100_100",
+  "seconds": 6.9
+ },
+ {
+  "name": "plasticbox_pull_0",
+  "task": "plasticbox_pull",
+  "object": "plasticbox_100_100_100",
+  "seconds": 6.5
+ },
+ {
+  "name": "plasticbox_pull_1",
+  "task": "plasticbox_pull",
+  "object": "plasticbox_100_100_100",
+  "seconds": 6.7
+ },
+ {
+  "name": "largebox_pull_0",
+  "task": "largebox_pull",
+  "object": "largebox_100_100_100",
+  "seconds": 8.9
+ },
+ {
+  "name": "largebox_pull_1",
+  "task": "largebox_pull",
+  "object": "largebox_100_100_100",
+  "seconds": 7.6
+ },
+ {
+  "name": "suitcase_pull_0",
+  "task": "suitcase_pull",
+  "object": "suitcase_100_100_100",
+  "seconds": 9.1
+ },
+ {
+  "name": "suitcase_pull_1",
+  "task": "suitcase_pull",
+  "object": "suitcase_100_100_100",
+  "seconds": 6.3
+ },
+ {
+  "name": "suitcase_carry_0",
+  "task": "suitcase_carry",
+  "object": "suitcase_100_100_100",
+  "seconds": 9.6
+ },
+ {
+  "name": "smallbox_kick_0",
+  "task": "smallbox_kick",
+  "object": "smallbox_100_100_100",
+  "seconds": 8.2
+ },
+ {
+  "name": "smallbox_kick_1",
+  "task": "smallbox_kick",
+  "object": "smallbox_100_100_100",
+  "seconds": 7.2
+ }
+]

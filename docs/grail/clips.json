@@ -1,0 +1,82 @@
+[
+ {
+  "name": "grasp_apple",
+  "task": "grasp",
+  "object": "apple",
+  "generation": 4,
+  "frames": 326
+ },
+ {
+  "name": "grasp_kettle",
+  "task": "grasp",
+  "object": "kettle",
+  "generation": 4,
+  "frames": 326
+ },
+ {
+  "name": "grasp_potato",
+  "task": "grasp",
+  "object": "potato",
+  "generation": 4,
+  "frames": 326
+ },
+ {
+  "name": "grasp_coffee_cup",
+  "task": "grasp",
+  "object": "coffee cup",
+  "generation": 4,
+  "frames": 326
+ },
+ {
+  "name": "grasp_water_bottle",
+  "task": "grasp",
+  "object": "water bottle",
+  "generation": 4,
+  "frames": 326
+ },
+ {
+  "name": "sitting_01",
+  "task": "sitting",
+  "object": "adirondack chair",
+  "pair": 1,
+  "generation": 4,
+  "heading_error_deg": 3.5,
+  "frames": 125
+ },
+ {
+  "name": "sitting_02",
+  "task": "sitting",
+  "object": "balinese carved chair",
+  "pair": 2,
+  "generation": 4,
+  "heading_error_deg": 6.7,
+  "frames": 125
+ },
+ {
+  "name": "sitting_03",
+  "task": "sitting",
+  "object": "simple pine chair",
+  "pair": 3,
+  "generation": 4,
+  "heading_error_deg": 8.5,
+  "frames": 125
+ },
+ {
+  "name": "sitting_04",
+  "task": "sitting",
+  "object": "cork outdoor chair",
+  "pair": 4,
+  "generation": 4,
+  "heading_error_deg": 8.9,
+  "frames": 125
+ },
+ {
+  "name": "sitting_06",
+  "task": "sitting",
+  "object": "farmhouse spindle chair",
+  "pair": 6,
+  "generation": 4,
+  "heading_error_deg": 9.4,
+  "frames": 125
+ }
+]
