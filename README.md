@@ -7,7 +7,7 @@
 *Zhejiang University*
 
 <p align="center">
-  <img src="docs/figures/fig1_teaser.png" width="100%" alt="Emelia Overview">
+  <img src="docs/figures/fig1_teaser.jpg" width="100%" alt="Emelia Overview">
 </p>
 
 ## Overview
