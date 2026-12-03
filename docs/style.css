@@ -933,3 +933,43 @@ body:not(.ready) .hero::after {
 @media (max-width: 720px) {
   .sim-duo { grid-template-columns: 1fr; }
 }
+
+/* Hidden Emilia Easter Egg (peeks from a random spot on each refresh, plays GIF on click) */
+.emilia-host {
+  position: relative;
+}
+.emilia-egg {
+  position: absolute;
+  top: -72px;
+  right: 26px;
+  width: 96px;
+  height: 85px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 6;
+  pointer-events: auto;
+  overflow: visible;
+  transition: transform 0.25s cubic-bezier(.22, 1.4, .36, 1);
+  transform: translateY(10px);
+}
+.emilia-egg.left-side {
+  right: auto;
+  left: 26px;
+}
+.emilia-egg:hover {
+  transform: translateY(2px);
+}
+.emilia-egg.playing {
+  transform: translateY(-6px) scale(1.08);
+}
+.emilia-egg img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+}

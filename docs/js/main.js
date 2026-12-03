@@ -191,3 +191,43 @@ reel($('reel'), $('lightbox'), [
 ]);
 
 document.body.classList.add('ready');
+
+// --- Hidden Emilia Easter Egg ---
+(function setupEmiliaEgg() {
+  const spots = [
+    { sel: '.real-showcase', left: false },
+    { sel: '.score-grid', left: false },
+    { sel: '#point-section .sec-head', left: false },
+    { sel: '#results-section .sec-head', left: true },
+    { sel: '.bib-wrap', left: false },
+  ].filter(s => document.querySelector(s.sel));
+  if (!spots.length) return;
+
+  const prev = Number(sessionStorage.getItem('emilia_spot') ?? -1);
+  let idx = Math.floor(Math.random() * spots.length);
+  if (spots.length > 1 && idx === prev) idx = (idx + 1) % spots.length;
+  sessionStorage.setItem('emilia_spot', String(idx));
+
+  const spot = spots[idx];
+  const host = document.querySelector(spot.sel);
+  host.classList.add('emilia-host');
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'emilia-egg' + (spot.left ? ' left-side' : '');
+  btn.setAttribute('aria-label', 'Emilia easter egg');
+  btn.title = 'Click me!';
+
+  const img = document.createElement('img');
+  img.src = 'assets/emilia_peek.png';
+  img.alt = 'Emilia peeking';
+  btn.appendChild(img);
+  host.appendChild(btn);
+
+  let playing = false;
+  btn.addEventListener('click', () => {
+    playing = !playing;
+    btn.classList.toggle('playing', playing);
+    img.src = playing ? `assets/emilia.gif?t=${Date.now()}` : 'assets/emilia_peek.png';
+  });
+})();
