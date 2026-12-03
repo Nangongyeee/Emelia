@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emelia: An Exploration–Mastery–Distillation Loop for Generalizable Humanoid Locomanipulation</title>
+<meta name="description" content="Emelia is a trajectory-level exploration–mastery–distillation loop that jointly builds a destination-only humanoid locomanipulation policy and its robot-executable reference library.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports": {"three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+             "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+
+<!-- Sticky Glass Navigation -->
+<nav id="topnav" class="topnav">
+  <a class="brand" href="#top">Emelia</a>
+  <div class="nav-links">
+    <a href="#real-section">Real G1</a>
+    <a href="#bloom-section">Everywhere</a>
+    <a href="#point-section">Try 3D</a>
+    <a href="#reel-section">Skills</a>
+    <a href="#results-section">Results</a>
+    <a href="#bibtex-section">Release</a>
+  </div>
+</nav>
+
+<!-- Hero Section with Live 3D Three.js Story Canvas -->
+<header id="top" class="hero">
+  <canvas id="story" aria-label="One round of Emelia at a sparsely covered goal: exploration attempts, filtering, mastery, distillation, and omnidirectional generalization"></canvas>
+  <div class="hero-scrim" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <p class="kicker">Humanoid Locomanipulation · Self-Improving Reference Loop</p>
+    <h1>Emelia<span>An Exploration–Mastery–Distillation Loop for Generalizable Humanoid Locomanipulation</span></h1>
+    <p class="authors">Tongye Xu, Yumeng Liu, Yijun Fan, Jian Deng, Jiyu Yu, Haojian Lu, Yiyi Liao, Rong Xiong, Yue Wang<span>Zhejiang University</span></p>
+    <p class="lede">Jointly growing a destination-only humanoid locomanipulation policy and its robot-executable reference library—without new human demonstrations.</p>
+
+    <nav class="links">
+      <a class="btn primary" href="#real-section">Watch Real G1</a>
+      <a class="btn accent-outline" href="#point-section">Try 3D Demo</a>
+      <a class="btn" href="Emelia_paper.pdf" target="_blank" rel="noopener">Paper (PDF)</a>
+      <a class="btn" href="https://github.com/Nangongyeee/Emelia" target="_blank" rel="noopener">Code &amp; Data</a>
+    </nav>
+  </div>
+
+  <div id="loop" class="loop"></div>
+  <div class="hud story-hud">
+    <span id="story-caption" class="caption"></span>
+    <span id="story-tally"></span>
+  </div>
+  <p class="hero-note">Drag to orbit</p>
+</header>
+
+<main>
+
+  <!-- 01 · REAL-WORLD DEPLOYMENT ON UNITREE G1 -->
+  <section id="real-section" class="band">
+    <div class="container">
+      <div class="sec-head centered">
+        <p class="kicker">01 · Real-World Deployment on Unitree G1</p>
+        <h2>Destination-only control on hardware.</h2>
+        <p><b>95.3% success (122/128)</b> · <b>0 falls</b> · 50 Hz onboard.</p>
+      </div>
+
+      <!-- Featured 3-Tab Real-World Cinema -->
+      <div class="real-showcase">
+        <div class="real-tabs" role="tablist" aria-label="Featured real-world demonstrations">
+          <button class="real-tab active" role="tab" aria-selected="true" data-panel="panel-final-onetake" type="button">
+            <span class="tab-dot teal"></span>
+            <span><b>Full One-Take Demo</b><small>Uninterrupted real-world multi-task execution on Unitree G1</small></span>
+          </button>
+          <button class="real-tab" role="tab" aria-selected="false" data-panel="panel-marker" type="button">
+            <span class="tab-dot gold"></span>
+            <span><b>Goal-Pose One-Take</b><small>Specified floor-marker goal poses in one continuous take (idle transitions sped up)</small></span>
+          </button>
+          <button class="real-tab" role="tab" aria-selected="false" data-panel="panel-onetake" type="button">
+            <span class="tab-dot teal"></span>
+            <span><b>Random Goal-Pose Carry</b><small>Uninterrupted omnidirectional carrying &amp; pushing · 10/12 cycles no retry</small></span>
+          </button>
+        </div>
+
+        <div id="panel-final-onetake" class="real-panel stage real">
+          <video src="real/final_onetake_cut.mp4" muted loop playsinline controls preload="metadata"></video>
+          <div class="video-caption">
+            <span class="pill teal">Full One-Take Demo</span>
+            <span>Continuous end-to-end real-world demonstration on Unitree G1 executing destination-only locomanipulation in one take.</span>
+          </div>
+        </div>
+
+        <div id="panel-marker" class="real-panel stage real" hidden>
+          <video id="marker-video" src="real/goalpose_onetake.mp4" muted loop playsinline controls preload="metadata"></video>
+          <div id="marker-fallback" class="video-fallback" hidden>
+            <p class="fallback-title">Goal-Pose One-Take Video</p>
+            <p>Video unavailable — please reload the page.</p>
+          </div>
+          <div class="video-caption">
+            <span class="pill gold">Goal-Pose One-Take</span>
+            <span>A floor marker specifies arbitrary target poses; the destination-only policy executes approach, interaction, and delivery in one take.</span>
+          </div>
+        </div>
+
+        <div id="panel-onetake" class="real-panel stage real" hidden>
+          <video src="real/real_one_take_cut.mp4" muted loop playsinline controls preload="metadata"></video>
+          <div class="video-caption">
+            <span class="pill teal">Random Goal-Pose Carry</span>
+            <span>Front-right carry → Backward carry → Left carry → Push in one continuous take, walking under SONIC between tasks.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6-Task Real-Robot Scorecard -->
+      <div class="score-grid">
+        <div class="score-card">
+          <span class="score-label">Large box · Carry</span>
+          <b class="grad-teal">54 / 54</b>
+          <span class="score-sub">100.0% · 0.10±0.04 m · 0 falls</span>
+        </div>
+        <div class="score-card">
+          <span class="score-label">Small box · Carry</span>
+          <b class="grad-teal">20 / 20</b>
+          <span class="score-sub">100.0% · 0 falls</span>
+        </div>
+        <div class="score-card">
+          <span class="score-label">Large box · Push</span>
+          <b class="grad-gold">10 / 12</b>
+          <span class="score-sub">83.3% · 0.05±0.04 m · 0 falls</span>
+        </div>
+        <div class="score-card">
+          <span class="score-label">Large box · Pull</span>
+          <b class="grad-gold">8 / 10</b>
+          <span class="score-sub">80.0% · 0.08±0.02 m · 0 falls</span>
+        </div>
+        <div class="score-card">
+          <span class="score-label">Crate · Carry</span>
+          <b class="grad-teal">18 / 20</b>
+          <span class="score-sub">90.0% · 0.08±0.02 m · 0 falls</span>
+        </div>
+        <div class="score-card">
+          <span class="score-label">Crate · Push</span>
+          <b class="grad-teal">12 / 12</b>
+          <span class="score-sub">100.0% · 0.12±0.05 m · 0 falls</span>
+        </div>
+      </div>
+
+      <!-- Single-Task Hardware Clips Gallery (6 Tasks, 3x2 Grid) -->
+      <div class="sub-head centered">
+        <h3>Single-Task Real-World Demos</h3>
+        <p>One representative clip per task · Hover to preview · Click for full-screen playback.</p>
+      </div>
+      <div class="trial-grid">
+        <article class="trial-card" data-src="real/largebox_carry_01.mp4" data-tag="Carry" data-title="Large Box Carry" data-note="Unitree G1 destination-only policy · 54/54 (100%) hardware success, 0 falls">
+          <video src="real/largebox_carry_01.mp4" muted loop playsinline preload="metadata"></video>
+          <div class="trial-meta"><span class="pill teal">Carry</span><b>Large box</b></div>
+        </article>
+        <article class="trial-card" data-src="real/smallbox_carry_01.mp4" data-tag="Carry" data-title="Small Box Carry" data-note="Unitree G1 destination-only policy · 20/20 (100%) hardware success, 0 falls">
+          <video src="real/smallbox_carry_01.mp4" muted loop playsinline preload="metadata"></video>
+          <div class="trial-meta"><span class="pill teal">Carry</span><b>Small box</b></div>
+        </article>
+        <article class="trial-card" data-src="real/largebox_push_01.mp4" data-tag="Push" data-title="Large Box Push" data-note="Unitree G1 destination-only policy · 10/12 (83.3%) hardware success, 0.05 m error">
+          <video src="real/largebox_push_01.mp4" muted loop playsinline preload="metadata"></video>
+          <div class="trial-meta"><span class="pill gold">Push</span><b>Large box</b></div>
+        </article>
+        <article class="trial-card" data-src="real/largebox_pull_02.mp4" data-tag="Pull" data-title="Large Box Pull" data-note="Unitree G1 destination-only policy · 8/10 (80.0%) hardware success, 0.08 m error">
+          <video src="real/largebox_pull_02.mp4" muted loop playsinline preload="metadata"></video>
+          <div class="trial-meta"><span class="pill gold">Pull</span><b>Large box</b></div>
+        </article>
+        <article class="trial-card" data-src="real/crate_carry_01.mp4" data-tag="Carry" data-title="Crate Carry" data-note="Unitree G1 destination-only policy · 18/20 (90.0%) hardware success, 0 falls">
+          <video src="real/crate_carry_01.mp4" muted loop playsinline preload="metadata"></video>
+          <div class="trial-meta"><span class="pill teal">Carry</span><b>Plastic crate</b></div>
+        </article>
+        <article class="trial-card" data-src="real/crate_push_03.mp4" data-tag="Push" data-title="Crate Push" data-note="Unitree G1 destination-only policy · 12/12 (100%) hardware success, 0 falls">
+          <video src="real/crate_push_03.mp4" muted loop playsinline preload="metadata"></video>
+          <div class="trial-meta"><span class="pill gold">Push</span><b>Plastic crate</b></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · INTERACTIVE 3D PLAYGROUND: EVERYWHERE -->
+  <section id="bloom-section" class="band">
+    <div class="container">
+      <div class="sec-head">
+        <p class="kicker">02 · MuJoCo Physics Simulation · Omnidirectional Coverage</p>
+        <h2>Goals in every direction.</h2>
+        <p><b>Closed-loop MuJoCo physics-simulation rollouts</b> (not kinematic-only) — no reference motion, no planned path.</p>
+      </div>
+      <div class="stage">
+        <canvas id="bloom" aria-label="Ghost rollouts of one humanoid policy carrying and pushing boxes to goals all around"></canvas>
+        <div class="hud">
+          <span id="hud-count"></span>
+          <span id="hud-placed"></span>
+          <span id="hud-solo" class="hint"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · INTERACTIVE 3D PLAYGROUND: POINT ANYWHERE -->
+  <section id="point-section" class="band">
+    <div class="container">
+      <div class="sec-head">
+        <p class="kicker">03 · Interactive 3D Kinematic Replay · Point Anywhere</p>
+        <h2>You pick the goal.</h2>
+        <p>Click inside the ring for <b>interactive kinematic replay</b> of <span id="bank-size"></span> pre-recorded MuJoCo physics rollouts.</p>
+      </div>
+      <div class="stage">
+        <canvas id="point" aria-label="Click inside the highlighted ring on the floor to send the robot to that goal"></canvas>
+        <div id="chips" class="chips" role="group" aria-label="Task"></div>
+        <div id="point-info" class="readout"></div>
+        <div class="stage-foot">
+          <span id="point-count"></span>
+          <button id="random" class="btn small primary" type="button">Random goal</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · ONE RECIPE, MANY SKILLS -->
+  <section id="reel-section" class="band reel-band">
+    <div class="container">
+      <div class="sec-head centered">
+        <p class="kicker">04 · Physics Simulation · Diverse Tasks &amp; Objectives</p>
+        <h2>One loop, many skills.</h2>
+        <div class="mini-pills">
+          <span><b>10 Carry/Push/Pull/Kick:</b> 63.9% → 74.8%</span>
+          <span><b>Table Pick-up:</b> 25.1% → 55.6%</span>
+          <span><b>189 Chairs Sitting:</b> 30.9% → 55.1%</span>
+        </div>
+      </div>
+
+      <!-- Featured Dual Physics Simulation Showcase -->
+      <div class="sim-duo">
+        <div class="stage real sim-card">
+          <video src="real/emilia.mp4" autoplay muted loop playsinline controls preload="metadata"></video>
+          <div class="video-caption">
+            <span class="pill teal">Physics Sim</span>
+            <span>Closed-loop whole-body interaction</span>
+          </div>
+        </div>
+        <div class="stage real sim-card">
+          <video src="real/emelia_4g1_10x.mp4" autoplay muted loop playsinline controls preload="metadata"></video>
+          <div class="video-caption">
+            <span class="pill gold">Physics Sim · 10×</span>
+            <span>Parallel multi-G1 closed-loop rollouts</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="reel" class="reel"></div>
+  </section>
+
+  <!-- 05 · RESULTS -->
+  <section id="results-section" class="band">
+    <div class="container">
+      <div class="sec-head centered">
+        <p class="kicker">05 · Results</p>
+        <h2>From a few directions to every direction.</h2>
+        <p>Each round adds the robot's own successful, clean-gait motions to the library.</p>
+      </div>
+
+      <!-- Cleanly Sized Coverage Figure -->
+      <figure class="figure-showcase wide-clean">
+        <div class="figure-frame light-bg">
+          <img class="zoomable" src="figures/coverage.png" alt="Reference endpoint coverage across five tasks from seed 40.8/128 to final 128/128 cells" data-caption="Reference endpoints on the 128-cell polar grid: 651 seed references (40.8/128 cells mean) expand to 8,211 references covering all 128/128 cells in every task.">
+        </div>
+        <figcaption>
+          <span class="pill teal">Full Omnidirectional Coverage</span>
+          <b>Every direction covered in every task.</b> Crate pushing starts with no motions behind the robot and ends with
+          239 of them.
+        </figcaption>
+      </figure>
+
+      <!-- OOD success before / after the loop -->
+      <figure class="figure-showcase ood-chart">
+        <div class="ood-head">
+          <div>
+            <span class="pill gold">Out-of-Distribution Success</span>
+            <h3>Goals the starting library never reached.</h3>
+          </div>
+          <div class="ood-legend"><span class="seed">Seed (Round 0)</span><span class="final">After 3 rounds</span></div>
+        </div>
+        <div class="ood-plot">
+          <div class="ood-panel">
+            <p class="ood-title">Five core tasks <b>52.9 → 77.9%</b></p>
+            <div class="ood-groups">
+            <div class="ood-group">
+              <div class="ood-bars">
+                <div class="ood-bar seed" style="--v:73.05"><b>73.1</b></div>
+                <div class="ood-bar final" style="--v:88.96"><b>89.0</b></div>
+              </div>
+              <span class="ood-delta">+15.9</span>
+              <span class="ood-name">Large box<small>carry</small></span>
+            </div>
+            <div class="ood-group">
+              <div class="ood-bars">
+                <div class="ood-bar seed" style="--v:66.31"><b>66.3</b></div>
+                <div class="ood-bar final" style="--v:82.13"><b>82.1</b></div>
+              </div>
+              <span class="ood-delta">+15.8</span>
+              <span class="ood-name">Small box<small>carry</small></span>
+            </div>
+            <div class="ood-group">
+              <div class="ood-bars">
+                <div class="ood-bar seed" style="--v:28.88"><b>28.9</b></div>
+                <div class="ood-bar final" style="--v:71.46"><b>71.5</b></div>
+              </div>
+              <span class="ood-delta">+42.6</span>
+              <span class="ood-name">Crate<small>push</small></span>
+            </div>
+            <div class="ood-group">
+              <div class="ood-bars">
+                <div class="ood-bar seed" style="--v:49.54"><b>49.5</b></div>
+                <div class="ood-bar final" style="--v:74.29"><b>74.3</b></div>
+              </div>
+              <span class="ood-delta">+24.8</span>
+              <span class="ood-name">Large box<small>push</small></span>
+            </div>
+            <div class="ood-group">
+              <div class="ood-bars">
+                <div class="ood-bar seed" style="--v:46.46"><b>46.5</b></div>
+                <div class="ood-bar final" style="--v:72.83"><b>72.8</b></div>
+              </div>
+              <span class="ood-delta">+26.4</span>
+              <span class="ood-name">Crate<small>carry</small></span>
+            </div>
+            </div>
+          </div>
+          <div class="ood-panel">
+            <p class="ood-title">Same loop, new skills</p>
+            <div class="ood-groups">
+            <div class="ood-group">
+              <div class="ood-bars">
+                <div class="ood-bar seed" style="--v:63.88"><b>63.9</b></div>
+                <div class="ood-bar final" style="--v:74.8"><b>74.8</b></div>
+              </div>
+              <span class="ood-delta">+10.9</span>
+              <span class="ood-name">10 tasks<small>carry · push · pull · kick</small></span>
+            </div>
+            <div class="ood-group">
+              <div class="ood-bars">
+                <div class="ood-bar seed" style="--v:25.08"><b>25.1</b></div>
+                <div class="ood-bar final" style="--v:55.59"><b>55.6</b></div>
+              </div>
+              <span class="ood-delta">+30.5</span>
+              <span class="ood-name">Pick-up<small>5 objects · table height</small></span>
+            </div>
+            <div class="ood-group">
+              <div class="ood-bars">
+                <div class="ood-bar seed" style="--v:30.93"><b>30.9</b></div>
+                <div class="ood-bar final" style="--v:55.08"><b>55.1</b></div>
+              </div>
+              <span class="ood-delta">+24.2</span>
+              <span class="ood-name">Sitting<small>189 chairs · any heading</small></span>
+            </div>
+            </div>
+          </div>
+        </div>
+        <figcaption>OOD success (%) of the destination-only policy, evaluated on held-out random goals across the full 128-cell polar annulus (Isaac Gym physics simulation). 10 tasks: mean over four carries, two pushes, three pulls and one kick.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 06 · OPEN-SOURCE RELEASE -->
+  <section id="bibtex-section" class="band bib-band">
+    <div class="container">
+      <div class="bib-wrap">
+        <div class="dataset-banner">
+          <span class="pill teal">Open-Source Release</span>
+          <h3>Robot-Executable Reference Library &amp; Code</h3>
+          <p>We plan to publicly release the training/collection code and the robot-executable humanoid
+            locomanipulation reference libraries generated by Emelia (physics-verified interaction trajectories
+            across carrying, pushing, pulling, kicking, pick-up, and sitting) at
+            <a href="https://github.com/Nangongyeee/Emelia" target="_blank" rel="noopener" style="color:var(--teal,#2dd4bf);text-decoration:underline;">github.com/Nangongyeee/Emelia</a>.</p>
+          <pre class="bib-code">@article{xu2026emelia,
+  title   = {Emelia: An Exploration--Mastery--Distillation Loop for Generalizable Humanoid Locomanipulation},
+  author  = {Xu, Tongye and Liu, Yumeng and Fan, Yijun and Deng, Jian and Yu, Jiyu and Lu, Haojian and Liao, Yiyi and Xiong, Rong and Wang, Yue},
+  year    = {2026}
+}</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shared Video Lightbox -->
+  <div id="lightbox" class="lightbox" hidden>
+    <video muted loop playsinline controls></video>
+    <p></p>
+  </div>
+
+  <!-- Shared High-Res Paper Figure Lightbox -->
+  <div id="fig-lightbox" class="lightbox fig-lightbox" hidden>
+    <button class="close-btn" type="button" aria-label="Close">×</button>
+    <img src="" alt="">
+    <p></p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="container foot-inner">
+    <span><b>Emelia</b> · Trajectory-Level Exploration–Mastery–Distillation for Humanoid Locomanipulation.</span>
+    <span>All simulation demos are closed-loop physics rollouts (MuJoCo / Isaac Gym, not kinematic-only); Section 03 uses browser kinematic replay of recorded MuJoCo physics rollouts; Section 01 clips are recorded on Unitree G1 hardware.</span>
+  </div>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
