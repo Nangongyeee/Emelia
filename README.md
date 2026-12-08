@@ -3,7 +3,7 @@
 [![Paper](https://img.shields.io/badge/Paper-PDF-e05d44)](https://nangongyeee.github.io/Emelia/Emelia_paper.pdf)
 [![Project Page](https://img.shields.io/badge/Project%20Page-Emelia-4c1)](https://nangongyeee.github.io/Emelia/)
 
-**Tongye Xu, Yumeng Liu, Yijun Fan, Jian Deng, Jiyu Yu, Haojian Lu, Yiyi Liao, Rong Xiong, Yue Wang**  
+**Tongye Xu, Yumeng Liu, Yijun Fan, Jian Deng, Haojian Lu, Yiyi Liao, Rong Xiong, Yue Wang**  
 *Zhejiang University*
 
 <p align="center">
@@ -26,7 +26,7 @@
 ```bibtex
 @article{xu2026emelia,
   title   = {Emelia: An Exploration--Mastery--Distillation Loop for Generalizable Humanoid Locomanipulation},
-  author  = {Xu, Tongye and Liu, Yumeng and Fan, Yijun and Deng, Jian and Yu, Jiyu and Lu, Haojian and Liao, Yiyi and Xiong, Rong and Wang, Yue},
+  author  = {Xu, Tongye and Liu, Yumeng and Fan, Yijun and Deng, Jian and Lu, Haojian and Liao, Yiyi and Xiong, Rong and Wang, Yue},
   year    = {2026}
 }
 ```
