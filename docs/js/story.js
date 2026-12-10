@@ -71,8 +71,8 @@ function loopRing(el) {
 }
 
 export async function story(canvas, model, index, hud) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x07090d); scene.fog = new THREE.Fog(0x07090d, 9, 20);
@@ -264,8 +264,10 @@ export async function story(canvas, model, index, hud) {
   burstRuns = loadBurst();
   aim(cyc.G, 1); camera.position.copy(aimPos);
   const target = aimTarget.clone(), clock = new THREE.Clock();
-  let switching = false;
+  let switching = false, inView = true;
+  new IntersectionObserver(seen => { inView = seen[0].isIntersecting; }, { rootMargin: '80px' }).observe(canvas);
   renderer.setAnimationLoop(() => {
+    if (!inView || document.hidden) { clock.getDelta(); return; }
     const dt = Math.min(clock.getDelta(), 0.05);
     if (!switching) tau += dt;
     const te = tau * SPEED, dur = duration(phase), u = Math.min(tau / dur, 1);

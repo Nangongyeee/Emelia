@@ -45,11 +45,12 @@ export function reel(root, lightbox, rows) {
   lightbox.addEventListener('click', e => { if (e.target === lightbox) close(); });
   addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 
-  let visible = false, t0 = performance.now();
-  new IntersectionObserver(seen => { visible = seen[0].isIntersecting; }).observe(root);
-  (function frame(t) {
+  let visible = false, rafId = 0, t0 = performance.now();
+  function frame(t) {
+    rafId = 0;
+    if (!visible || document.hidden) return;
     const dt = Math.min((t - t0) / 1000, 0.05); t0 = t;
-    if (visible) for (const s of rings) {
+    for (const s of rings) {
       s.vel *= Math.exp(-2.5 * dt);
       s.angle += (s.spin + s.vel) * dt;
       s.ring.style.transform = `translateZ(${-s.R}px) rotateY(${s.angle}deg)`;
@@ -62,6 +63,16 @@ export function reel(root, lightbox, rows) {
         else if (!front && !c.video.paused) c.video.pause();
       }
     }
-    requestAnimationFrame(frame);
-  })(t0);
+    rafId = requestAnimationFrame(frame);
+  }
+  const syncVisibility = () => {
+    if (visible && !document.hidden) {
+      if (!rafId) { t0 = performance.now(); rafId = requestAnimationFrame(frame); }
+    } else {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      for (const s of rings) for (const c of s.cards) if (!c.video.paused) c.video.pause();
+    }
+  };
+  new IntersectionObserver(seen => { visible = seen[0].isIntersecting; syncVisibility(); }).observe(root);
+  document.addEventListener('visibilitychange', syncVisibility);
 }

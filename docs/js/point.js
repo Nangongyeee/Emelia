@@ -4,8 +4,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { Crowd, FPS, TASKS, floor, goalRing, lights, loadEpisode, sample, zUp } from './robot.js';
 
 export async function pointAnywhere(canvas, model, index, ui) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   const scene = new THREE.Scene();
@@ -139,7 +139,10 @@ export async function pointAnywhere(canvas, model, index, ui) {
   setTask(task);
 
   const clock = new THREE.Clock(), follow = new THREE.Vector3();
+  let inView = true;
+  new IntersectionObserver(seen => { inView = seen[0].isIntersecting; }, { rootMargin: '80px' }).observe(canvas);
   renderer.setAnimationLoop(() => {
+    if (!inView || document.hidden) { clock.getDelta(); return; }
     t += Math.min(clock.getDelta(), 0.05);
     if (ep) {
       sample(ep, t, s); robot.set(0, s, index[task].object, new THREE.Color(TASKS[task].color)); robot.commit();

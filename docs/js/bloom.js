@@ -25,8 +25,8 @@ function pick(index, n) {
 }
 
 export async function bloom(canvas, model, index, hud) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x07090d); scene.fog = new THREE.Fog(0x07090d, 11, 22);
@@ -104,8 +104,10 @@ export async function bloom(canvas, model, index, hud) {
 
   await deal();
   const clock = new THREE.Clock();
-  let dealing = false;
+  let dealing = false, inView = true;
+  new IntersectionObserver(seen => { inView = seen[0].isIntersecting; }, { rootMargin: '80px' }).observe(canvas);
   renderer.setAnimationLoop(() => {
+    if (!inView || document.hidden) { clock.getDelta(); return; }
     const dt = Math.min(clock.getDelta(), 0.05);
     controls.update();
     if (!dealing) t += dt;

@@ -127,6 +127,15 @@ setupFigureLightbox();
 setupBibtex();
 setupNav();
 
+// Pause off-screen autoplay simulation videos so they don't burn GPU/decoder while scrolled away
+const simVidObs = new IntersectionObserver(entries => {
+  for (const e of entries) {
+    if (e.isIntersecting) e.target.play().catch(() => {});
+    else e.target.pause();
+  }
+}, { rootMargin: '100px' });
+document.querySelectorAll('.sim-card video').forEach(v => simVidObs.observe(v));
+
 // --- Three.js Interactive Demos & 3D Video Rings ---
 const [model, index] = await Promise.all([
   loadModel('assets/'),
