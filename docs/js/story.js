@@ -1,8 +1,5 @@
-// Hero: one R³ round at one hard goal (roll out, retain the rare success, rehearse it, roll out again), then a burst of
+// Hero: one round at one hard goal (roll out, retain the rare success, rehearse it, roll out again), then a burst of
 // the deployed policy's carries to every direction; then the round again.
-// PLACEHOLDER until experiments/web_demo/record_goal_story.py's IsaacGym recordings land: crate-carry successes from
-// the MuJoCo bank stand in for every role, rotated and scaled about the start so their goal lands on the story goal;
-// failures are such rollouts cut short that then tip over.
 import * as THREE from 'three';
 import { Crowd, FPS, TASKS, floor, goalRing, lights, loadEpisode, sample, zUp } from './robot.js';
 

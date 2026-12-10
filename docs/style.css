@@ -379,6 +379,30 @@ h3 { font: 600 20px/1.25 var(--display); margin: 0 0 10px; letter-spacing: -.01e
   object-fit: contain;
   background: #000;
 }
+.stage.real .yt-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+.stage.real .yt-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.video-caption .yt-ext-link {
+  margin-left: auto;
+  color: var(--teal);
+  text-decoration: none;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.video-caption .yt-ext-link:hover {
+  text-decoration: underline;
+}
 .video-caption {
   display: flex;
   align-items: center;

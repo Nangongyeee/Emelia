@@ -31,6 +31,10 @@ function setupRealShowcase() {
           if (active) vid.play().catch(() => {});
           else vid.pause();
         }
+        const yt = p.querySelector('iframe[data-yt]');
+        if (yt && !active && yt.contentWindow) {
+          yt.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+        }
       });
     });
   });
