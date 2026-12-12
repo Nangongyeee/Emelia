@@ -32,7 +32,7 @@ pip install -r deploy/requirements.txt
 ```bash
 python deploy/download_models.py
 ```
-*(Or manually download `GR_e16000.onnx` from Hugging Face `Nangongyeee/Emelia` into `deploy/models/GR_e16000.onnx`.)*
+*(Or manually download `GR_e16000.onnx` from Hugging Face `yeager1225/Emelia` into `deploy/models/GR_e16000.onnx`.)*
 
 ### Run Headless & Render MuJoCo Video (Default)
 Specify a task and a target goal `(x, y)` in meters (robot start frame, `+x` forward, `+y` left):

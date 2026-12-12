@@ -4,7 +4,7 @@ import argparse
 from pathlib import Path
 
 DEPLOY_DIR = Path(__file__).resolve().parent
-DEFAULT_REPO = "Nangongyeee/Emelia"
+DEFAULT_REPO = "yeager1225/Emelia"
 
 
 def main():

@@ -3,7 +3,7 @@
 [![arXiv](https://img.shields.io/badge/arXiv-2612.16207-b31b1b.svg)](https://arxiv.org/abs/2612.16207)
 [![Paper](https://img.shields.io/badge/Paper-PDF-e05d44)](https://arxiv.org/pdf/2612.16207)
 [![Project Page](https://img.shields.io/badge/Project%20Page-Emelia-4c1)](https://nangongyeee.github.io/Emelia/)
-[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Models%20%26%20Data-ffd21e)](https://huggingface.co/Nangongyeee/Emelia)
+[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Models%20%26%20Data-ffd21e)](https://huggingface.co/yeager1225/Emelia)
 
 **Tongye Xu, Yumeng Liu, Yijun Fan, Jian Deng, Haojian Lu, Yiyi Liao, Rong Xiong, Yue Wang**  
 *Zhejiang University*
@@ -20,8 +20,8 @@
 
 - [x] Project Page & Paper PDF
 - [x] Deployment code (`deploy/`: standalone MuJoCo `sim2sim.py` + verified Unitree G1 `real/` stack)
-- [x] Robot-executable 5-task humanoid locomanipulation reference dataset (**7,556** MuJoCo-verified clips, ≥3/5 closed-loop GR tracking pass on [Hugging Face](https://huggingface.co/Nangongyeee/Emelia))
-- [x] Pretrained deployment checkpoint (`GR_e16000.onnx` on [Hugging Face](https://huggingface.co/Nangongyeee/Emelia))
+- [x] Robot-executable 5-task humanoid locomanipulation reference dataset (**7,556** MuJoCo-verified clips, ≥3/5 closed-loop GR tracking pass on [Hugging Face](https://huggingface.co/yeager1225/Emelia))
+- [x] Pretrained deployment checkpoint (`GR_e16000.onnx` on [Hugging Face](https://huggingface.co/yeager1225/Emelia))
 
 ## Quickstart (`sim2sim` & Real G1)
 
