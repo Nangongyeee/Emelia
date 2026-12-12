@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+deploy/models/*.onnx
+deploy/models/*.plan
+deploy/models/*.parity.npz
+deploy/runs/
+deploy/*.mp4
