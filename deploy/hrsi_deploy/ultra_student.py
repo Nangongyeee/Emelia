@@ -1,5 +1,4 @@
-"""ultra-student (ULTRA VAE student, e1000 teacher, 2026-11-01): raw measurements -> the 1130-D training observation
--> ONNX / TensorRT (prior mean, zero VAE noise, mean action) -> absolute PD target.
+"""Emelia policy runtime: raw measurements -> observation -> ONNX / TensorRT -> absolute PD target.
 
 The observation is the IsaacGym student observation (ultra_student/student_obs.py on ultra_g1_distill_obj_v2vae.py)
 without noise, built from what the robot measures:

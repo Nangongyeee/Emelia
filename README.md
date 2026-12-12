@@ -20,12 +20,12 @@
 
 - [x] Project Page & Paper PDF
 - [x] Deployment code (`deploy/`: standalone MuJoCo `sim2sim.py` + verified Unitree G1 `real/` stack)
-- [x] Robot-executable 5-task humanoid locomanipulation reference dataset (**7,556** MuJoCo-verified clips, ≥3/5 closed-loop GR tracking pass on [Hugging Face](https://huggingface.co/yeager1225/Emelia))
-- [x] Pretrained deployment checkpoint (`GR_e16000.onnx` on [Hugging Face](https://huggingface.co/yeager1225/Emelia))
+- [x] Robot-executable 5-task humanoid locomanipulation reference dataset (7,556 clips on [Hugging Face](https://huggingface.co/yeager1225/Emelia))
+- [x] Pretrained deployment checkpoint (`emelia_g1_policy.onnx` on [Hugging Face](https://huggingface.co/yeager1225/Emelia))
 
 ## Quickstart (`sim2sim` & Real G1)
 
-See [`deploy/README.md`](deploy/README.md) for full instructions. To test `GR_e16000.onnx` in headless MuJoCo and render a video:
+See [`deploy/README.md`](deploy/README.md) for full instructions. To test `emelia_g1_policy.onnx` in headless MuJoCo and render a video:
 
 ```bash
 pip install -r deploy/requirements.txt

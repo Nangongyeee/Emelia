@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Standalone MuJoCo Sim2Sim for Emelia (GR_e16000.onnx).
+"""Standalone MuJoCo Sim2Sim for Emelia (Unitree G1).
 
-Runs the self-contained GR_e16000.onnx deployment policy (destination-only,
+Runs the self-contained Emelia deployment policy (destination-only,
 50 Hz control in 1 kHz MuJoCo physics) on Unitree G1 across all 5 core
 locomanipulation tasks:
   - largebox_carry
@@ -45,7 +45,7 @@ from hrsi_deploy.sonic import DEFAULT_Q as SONIC_DEFAULT_Q
 from hrsi_deploy.ultra_student import BOX_FRAMES, UltraStudent, align
 
 ASSETS_DIR = DEPLOY_DIR / "assets"
-DEFAULT_MODEL = DEPLOY_DIR / "models" / "GR_e16000.onnx"
+DEFAULT_MODEL = DEPLOY_DIR / "models" / "emelia_g1_policy.onnx"
 
 # Nominal training object physics (matching IsaacGym / fixed_id_physics.json)
 OBJECTS = {
@@ -354,7 +354,7 @@ def run_episode(
         if rec is not None and tick % 2 == 0:
             status = "PLACED" if done_time is not None else ("FELL" if fell else "RUNNING")
             rec.capture([
-                f"Emelia GR_e16000 | {task_name} | goal=({goal[0]:.2f}, {goal[1]:.2f}) m",
+                f"Emelia | {task_name} | goal=({goal[0]:.2f}, {goal[1]:.2f}) m",
                 f"t={world.time:5.2f}s | box_err={box_err*100:5.1f} cm | pelvis_z={world.base_pos()[2]:.2f} m | {status}",
             ])
         return box_err, (fell or (done_time is not None and world.time >= done_time + 1.0))
@@ -396,14 +396,14 @@ def run_episode(
 
 
 def main():
-    p = argparse.ArgumentParser(description="Emelia GR_e16000 MuJoCo Sim2Sim (headless video or interactive viewer)")
+    p = argparse.ArgumentParser(description="Emelia MuJoCo Sim2Sim (headless video or interactive viewer)")
     p.add_argument("--task", choices=list(TASKS.keys()), default="largebox_carry", help="Locomanipulation task")
     p.add_argument("--goal", type=float, nargs=2, metavar=("X", "Y"), default=None,
                    help="Target box XY in robot start frame [m], e.g. --goal 1.2 0.3")
     p.add_argument("--box-x", type=float, default=0.45, help="Initial box X in front of robot [m] (default: 0.45)")
     p.add_argument("--box-y", type=float, default=0.0, help="Initial box Y offset [m] (default: 0.0)")
     p.add_argument("--box-yaw", type=float, default=0.0, help="Initial box yaw [deg] (default: 0.0)")
-    p.add_argument("--model", type=Path, default=DEFAULT_MODEL, help="Path to GR_e16000.onnx")
+    p.add_argument("--model", type=Path, default=DEFAULT_MODEL, help="Path to emelia_g1_policy.onnx")
     p.add_argument("--out", type=Path, default=None, help="Output MP4 path (headless mode; default: sim2sim_<task>.mp4)")
     p.add_argument("--duration", type=float, default=12.0, help="Max episode duration [s] (default: 12.0)")
     p.add_argument("--viewer", action="store_true", help="Launch interactive MuJoCo viewer instead of headless MP4")
@@ -412,7 +412,7 @@ def main():
 
     if not args.model.exists():
         print(f"ERROR: model not found: {args.model}", file=sys.stderr)
-        print("Download GR_e16000.onnx first: python deploy/download_models.py", file=sys.stderr)
+        print("Download emelia_g1_policy.onnx first: python deploy/download_models.py", file=sys.stderr)
         sys.exit(1)
 
     task = TASKS[args.task]

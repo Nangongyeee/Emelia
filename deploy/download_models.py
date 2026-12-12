@@ -16,7 +16,7 @@ def main():
     from huggingface_hub import hf_hub_download
 
     args.out.mkdir(parents=True, exist_ok=True)
-    for rel in ["checkpoints/GR_e16000.onnx", "checkpoints/GR_e16000.parity.npz"]:
+    for rel in ["checkpoints/emelia_g1_policy.onnx"]:
         try:
             local = hf_hub_download(
                 repo_id=args.repo,

@@ -1,18 +1,17 @@
 {
-  // Live Mocap Goal-Marker Mode — GR_e16000 (推荐！show_intent=true, 步态质量远高于 TA_e13250)
-  // 动捕刚体名: 机器人 "anchor", 大纸箱 "box", 目标点动捕球刚体 "goalpose"
+  // Live Mocap Goal-Marker Mode (Emelia Unitree G1 deployment)
+  // OptiTrack rigid bodies: robot pelvis "anchor", object "box", goal marker "goalpose"
   "mocap_box_name": "box",
   "mocap_goal_name": "goalpose",
-  // 动捕球模式下的任务与起点要求: 箱子摆在机器人正前方 45 cm 正对 (yaw=0 deg)，目标球在 0.6..2.2 m 内均可按 Y 启动
   "goal_task": "largebox_carry",
   "goal_box_start": [0.45, 0.0, 0.0],
   "goal_distance_range_m": [0.6, 2.2],
   "box_size_cm": [40.0, 40.0, 40.0],
-  "executor": "sonic", "gain_set": "sonic",
-  // GR_e16000 (deployer4 gait-R, show_intent=true). 明天上机前需在 G1 上编译一次 .plan:
-  //   python3 real/build_engine.py models/GR_e16000.onnx models/GR_e16000.plan
-  "student_engine": "models/GR_e16000.plan",
-  // GR 模型必须为 true (显示 intent=0 carry)
+  "executor": "sonic",
+  "gain_set": "sonic",
+  // Compile on Jetson before first run:
+  //   python3 real/build_engine.py models/emelia_g1_policy.onnx models/emelia_g1_policy.plan
+  "student_engine": "models/emelia_g1_policy.plan",
   "student_show_intent": true,
   "student_inputs": "goalpose",
   "trajectory": "largebox_carry_117",

@@ -1,7 +1,7 @@
 # Emelia Deployment (`sim2sim` & Real Unitree G1)
 
-This folder provides a clean, self-contained deployment package for **Emelia** (`GR_e16000.onnx`), supporting:
-1. **MuJoCo Sim2Sim (`sim2sim.py`)** — runs on any laptop/workstation with **no Isaac Gym, no PyTorch, and no separate SONIC runtime** (the frozen SONIC decoder is already fused inside `GR_e16000.onnx`).
+This folder provides a clean, self-contained deployment package for **Emelia** (`emelia_g1_policy.onnx`), supporting:
+1. **MuJoCo Sim2Sim (`sim2sim.py`)** — runs on any laptop/workstation with **no Isaac Gym, no PyTorch, and no separate SONIC runtime** (the frozen SONIC decoder is already fused inside `emelia_g1_policy.onnx`).
 2. **Real Unitree G1 Hardware (`real/`)** — the verified 50 Hz onboard TensorRT + OptiTrack Mocap + SONIC handover stack used in our hardware experiments (`122/128`, 95.3% success, 0 falls).
 
 ---
@@ -11,12 +11,12 @@ This folder provides a clean, self-contained deployment package for **Emelia** (
 ```text
 deploy/
 ├── sim2sim.py             # Standalone MuJoCo sim2sim (headless MP4 by default, or --viewer)
-├── download_models.py     # Download GR_e16000.onnx from Hugging Face
+├── download_models.py     # Download emelia_g1_policy.onnx from Hugging Face
 ├── requirements.txt       # Python dependencies for sim2sim
 ├── hrsi_deploy/           # Shared observation builder, ONNX/TensorRT runtime & G1 contract
 ├── real/                  # Verified real-robot G1 deployment stack (conductor, mocap, TRT, bridge)
 ├── assets/                # Unitree G1 MJCF + meshes & 3 training object meshes
-└── models/                # Place downloaded GR_e16000.onnx here
+└── models/                # Place downloaded emelia_g1_policy.onnx here
 ```
 
 ---
@@ -28,11 +28,11 @@ deploy/
 pip install -r deploy/requirements.txt
 ```
 
-### Download Checkpoint (`GR_e16000.onnx`, 198 MB)
+### Download Checkpoint (`emelia_g1_policy.onnx`, 198 MB)
 ```bash
 python deploy/download_models.py
 ```
-*(Or manually download `GR_e16000.onnx` from Hugging Face `yeager1225/Emelia` into `deploy/models/GR_e16000.onnx`.)*
+*(Or manually download `emelia_g1_policy.onnx` from Hugging Face `yeager1225/Emelia` into `deploy/models/emelia_g1_policy.onnx`.)*
 
 ### Run Headless & Render MuJoCo Video (Default)
 Specify a task and a target goal `(x, y)` in meters (robot start frame, `+x` forward, `+y` left):
@@ -75,7 +75,7 @@ python deploy/sim2sim.py --task largebox_carry --goal 1.2 0.3 --viewer
 
 ## 2. Real-Robot Deployment on Unitree G1 (`real/`)
 
-Our hardware stack uses **GEAR-SONIC** for walking/standing and smooth handover into the **Emelia (`GR_e16000`)** TensorRT policy at 50 Hz, with OptiTrack (NatNet) providing robot pelvis (`anchor`), object (`box`), and optional floor-marker (`goalpose`) poses.
+Our hardware stack uses **GEAR-SONIC** for walking/standing and smooth handover into the **Emelia** TensorRT policy at 50 Hz, with OptiTrack (NatNet) providing robot pelvis (`anchor`), object (`box`), and optional floor-marker (`goalpose`) poses.
 
 ### Prerequisites on Unitree G1 Onboard Computer (Jetson Orin)
 1. **GEAR-SONIC Runtime**:
@@ -85,13 +85,13 @@ Our hardware stack uses **GEAR-SONIC** for walking/standing and smooth handover 
    cd deploy
    bash real/bridge/build.sh sonic
    ```
-3. **Compile `GR_e16000.onnx` to a Jetson TensorRT Engine (`.plan`)**:
+3. **Compile `emelia_g1_policy.onnx` to a Jetson TensorRT Engine (`.plan`)**:
    ```bash
    cd deploy
-   python3 real/build_engine.py models/GR_e16000.onnx models/GR_e16000.plan models/GR_e16000.parity.npz
+   python3 real/build_engine.py models/emelia_g1_policy.onnx models/emelia_g1_policy.plan
    ```
 4. **Configure Network & Mocap**:
-   Edit `real/config.json` (defaults to `config_goal_marker_GR.json`, `show_intent=true`) or pass environment variables to `real/run.sh`:
+   Edit `real/config.json` (`show_intent=true`) or pass environment variables to `real/run.sh`:
    - `SONIC_ROOT`: path to your GEAR-SONIC installation
    - `HRSI_BRIDGE`: path to the built `utol_g1_active_bridge` binary
    - `G1_IFACE`: Unitree low-level Ethernet interface (default `enP8p1s0`)
